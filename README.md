@@ -1,16 +1,18 @@
 # OBS Audit
 
+**[Launch the live demo →](https://vlibuilds.github.io/OBS-Audit/)** · No download or sign-in required.
+
 **Designed and led by [Vincent Li](https://github.com/vlibuilds)** · Operations case study and quality review toolkit
 
 A coordinator calls to move Shuttle 42 from Gate 4 to Gate 7. The operator repeats the new gate, saves it and ends the call. Ninety seconds later, passengers receive an alert telling them to board at Gate 4.
 
 **Where should the audit end?** Listening to the call confirms the readback. Following the case through delivery reveals the missed handoff.
 
-[![A 15-minute fictional case. Gate 4 closes at 09:02. The operator saves Gate 7 at 09:06:10, sends an alert naming Gate 4 at 09:09:30 and corrects it at 09:11:55.](preview.png)](index.html)
+[![A 15-minute fictional case. Gate 4 closes at 09:02. The operator saves Gate 7 at 09:06:10, sends an alert naming Gate 4 at 09:09:30 and corrects it at 09:11:55.](preview.png)](https://vlibuilds.github.io/OBS-Audit/)
 
-[Try the practice case](index.html) · [Use the blank worksheet](worksheet.html) · [Set up a review](GUIDE.md)
+[Try the practice case](https://vlibuilds.github.io/OBS-Audit/) · [Use the blank worksheet](https://vlibuilds.github.io/OBS-Audit/worksheet.html) · [Set up a review](GUIDE.md)
 
-Open either HTML file on GitHub, select **Download raw file**, then open the saved file in a desktop browser. Both tools work offline. They use simulated screens and text, with no device recording or account required.
+The practice case and worksheet open directly in your browser. They use simulated screens and text, with no device recording or account required.
 
 ## What I led
 
@@ -22,11 +24,11 @@ One decision mattered especially for coaching. **Insufficient evidence gets its 
 
 ## Try the method in five minutes
 
-1. Open the [practice case](index.html). Follow the call from **09:03 to 09:08**. Which details did the operator confirm?
+1. Open the [practice case](https://vlibuilds.github.io/OBS-Audit/). Follow the call from **09:03 to 09:08**. Which details did the operator confirm?
 2. Move to **09:09:30**. Compare the saved board with the delivery receipt. Which view establishes what passengers received?
 3. At **09:13:40**, decide whether you can tell if the accessibility desk answered.
 4. Rate each check, cite the event that supports your decision and compare it with the reference. Export your report before closing the page.
-5. Use the [worksheet](worksheet.html) to write your own questions and save a reusable template.
+5. Use the [worksheet](https://vlibuilds.github.io/OBS-Audit/worksheet.html) to write your own questions and save a reusable template.
 
 <details>
 <summary>Check your reasoning against the reference review</summary>
