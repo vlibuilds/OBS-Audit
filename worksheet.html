@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review worksheet · OBS Audit by Vincent Li</title>
+<style>
+:root{color-scheme:light;--ink:#132f42;--muted:#536b79;--line:#d5dfdf;--teal:#006e66}*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}main,.bar{width:min(1080px,92%);margin:auto}header{background:var(--ink);color:white}.bar,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.bar{padding:16px 0}.brand{font-weight:740;font-size:1.15rem;letter-spacing:-.03em;display:flex;gap:11px;align-items:center}.brand small{font-weight:450;color:#bfdad9;font-size:.84rem;letter-spacing:0;border-left:1px solid #69848e;padding-left:12px}
+.kicker,.tag{font-size:.72rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}.tag{color:#9be6d7}h1,h2,p{margin:0}h1{font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.045em;line-height:1.1;margin-bottom:9px}h2{font-size:1.23rem;letter-spacing:-.03em}p,summary,footer{color:var(--muted)}.intro{padding:27px 0 20px}summary{cursor:pointer;font-weight:650;color:var(--teal)}details{font-size:.9rem;margin-top:10px}details p{max-width:76ch;margin-top:6px}
+section{border:1px solid var(--line);background:white;border-radius:15px;padding:20px;margin-bottom:16px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #b7cacc;border-radius:8px;padding:9px 11px;background:white;min-width:0}button{font-weight:620;cursor:pointer;font-size:.88rem}button:hover{background:#edf8f5;border-color:var(--teal)}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover{background:#00544e}button:disabled{opacity:.45;cursor:default}.plain{border:0;color:var(--muted);background:transparent;padding:7px}input,select,textarea{width:100%;font-weight:400;font-size:.93rem;display:block;margin-top:5px}input[type=time]{font-variant-numeric:tabular-nums;padding:8px 7px}textarea{resize:vertical;min-height:68px;line-height:1.45}label{font-weight:630;font-size:.83rem;min-width:0}
+:focus-visible{outline:3px solid #e99529;outline-offset:3px}.grid{display:grid;align-items:start;gap:12px;margin-top:12px}.bounds{grid-template-columns:1.6fr 1.1fr 1.1fr 1fr 1fr}.review{grid-template-columns:1fr 1fr}.params{grid-template-columns:minmax(0,2.35fr) minmax(130px,1fr) minmax(145px,1fr) minmax(0,2.4fr)}.callout{background:#e2f4ef;color:#075c55;margin-top:14px;padding:10px 13px;border-radius:8px;font-variant-numeric:tabular-nums;font-weight:600;font-size:.91rem}
+.item{border-top:1px solid var(--line);padding:12px 0 17px}.item .grid{margin-top:4px}.tools{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.helper{font-size:.85rem;margin:10px 0 16px}.stats{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;font-size:.87rem;color:var(--muted);margin:13px 0}.stats strong{font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:5px}.warn{background:#fff0d4;color:#794405;padding:8px 12px;margin-top:9px;font-size:.83rem;border-radius:8px}footer{padding-bottom:30px;font-size:.82rem}.foot{margin-top:14px}#status{font-weight:600;color:var(--teal);font-size:.88rem}
+@media(max-width:930px){.bounds,.params{grid-template-columns:1fr 1fr}.bounds label:first-child{grid-column:1/-1}.bounds input[type=time]{font-size:.84rem}.params label:nth-child(1),.params label:nth-child(4){grid-column:1/-1}.params textarea{min-height:57px}}
+@media(max-width:600px){.tag{display:none}section{padding:15px}.review,.params{grid-template-columns:1fr}.bar{padding:11px 0}button{font-size:.84rem;padding:9px}.stats{gap:6px 15px}.bounds{gap:9px}}
+</style></head>
+<body><header><div class="bar"><div class="brand"><svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="#88dbcb" stroke-width="2"><rect x="1" y="3" width="12" height="16" rx="2"/><rect x="18" y="3" width="12" height="16" rx="2"/><path d="M5 23h21M7 19v4m17-4v4"/></svg>OBS Audit <small>by Vincent Li</small></div><span class="tag">Multi-screen review</span></div></header>
+<main>
+<div class="intro"><h1>Review worksheet</h1><p>Set a review window, tailor the checks and document what the evidence supports.</p>
+<details><summary>How to use this worksheet</summary>
+<p>Use a neutral case code. Enter both event times on the same clock, then choose how much context to include on either side. A finish earlier than the start means the next day. Keep the whole window under 24 hours.</p>
+<p>Edit the example questions or add your own. For each finding, identify the view and describe what was visible at the time cited. For a gap, note what is missing. For N/A, explain why the check does not apply.</p>
+<p>Save a template to reuse questions and time margins. It excludes the case code, times, ratings, evidence and notes. Open the downloaded JSON with Load template. Export a Markdown report before you leave. Closing or refreshing this page can clear your entries.</p>
+</details></div>
+<section><h2>Review window</h2>
+<div class="grid bounds">
+<label>Case code<input id="code" placeholder="Example 042" maxlength="64" autocomplete="off"></label>
+<label>Event start<input id="start" type="time" step="1" value="09:00:00"></label>
+<label>Event end<input id="end" type="time" step="1" value="09:05:00"></label>
+<label>Before (min)<input id="lead" type="number" min="0" max="1439" step="1" value="0"></label>
+<label>After (min)<input id="follow" type="number" min="0" max="1439" step="1" value="0"></label>
+</div><div class="callout" id="window" aria-live="polite"></div>
+</section>
+<section><div class="row"><h2>Review checks</h2><div class="tools"><button id="save">Save template</button><button id="load">Load template</button><input id="file" aria-label="Select template" type="file" accept=".json,application/json" hidden style="display:none"></div></div>
+<p class="helper"><b>Met</b> and <b>Missed</b> need evidence. Choose <b>Unclear</b> if a relevant action cannot be verified. Use <b>N/A</b> only when the check does not apply.</p>
+<div id="items"></div><button id="add">+ Add check</button></section>
+<section>
+<div class="row"><h2>Findings and follow-up</h2><button class="plain" id="clear">Clear case, keep checks</button></div>
+<div class="stats" id="stats" aria-live="polite"></div>
+<p class="helper">Coverage counts conclusive findings among applicable checks. Unclear lowers coverage. N/A and pending checks are excluded from coverage and performance. A dash means there is no denominator.</p>
+<div class="grid review"><label>Coaching note<textarea id="note" maxlength="2400" placeholder="Describe an observable action to repeat or change."></textarea></label><label>Next step<textarea id="next" maxlength="2400" placeholder="What should be verified, by which role and when?"></textarea></label></div>
+<div class="row foot"><span id="status" role="status"></span><button class="primary" id="export">Export report ↓</button></div></section>
+<footer>Use authorized, de-identified evidence only. Keep names, private records and recording links out of the worksheet. No recording is loaded. Files stay local.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),labels=['Pending','Met','Missed','Unclear','N/A'];
+const defaults=['Was the request confirmed before action?','Did the saved record match the agreed change?','Was the result verified or handed off to a responsible role?'];
+const records=[];
+const el=(tag,text='')=>{const node=document.createElement(tag);node.textContent=text;return node};
+const sec=str=>{if(!/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/.test(str))return NaN;let [h,m,s=0]=str.split(':').map(Number);return h*3600+m*60+s};
+const pad=n=>String(n).padStart(2,'0');
+function clock(t){const val=(t+86400)%86400;return [Math.floor(val/3600),Math.floor(val/60)%60,val%60].map(pad).join(':')+(t<0?' (previous day)':t>=86400?' (next day)':'')}
+function minutes(id){const s=$(id).value.trim(),n=Number(s);return s&&Number.isInteger(n)&&n>=0&&n<1440?n:NaN}
+function bounds(){
+ const start=sec($('start').value),raw=sec($('end').value),end=raw+(raw<start?86400:0),lo=start-60*minutes('lead'),hi=end+60*minutes('follow');
+ const valid=hi>=lo&&hi-lo<86400;
+ return {start,end,lo,hi,valid,summary:valid?'Review from '+clock(lo)+' to '+clock(hi)+' · '+Math.floor((hi-lo)/60)+' min '+(hi-lo)%60+' sec':'Enter both times and whole-minute margins. The full window must be shorter than one day.'}
+}
+function evidenceTime(value,w){if(!w.valid||!value)return '';const t=sec(value),match=[t-86400,t,t+86400].find(n=>n>=w.lo&&n<=w.hi);return match===undefined?'Outside review window':clock(match)}
+function inspect(r,w){
+ const q=r.question.value.trim(),rating=r.rating.value,t=evidenceTime(r.time.value,w),why=r.reason.value.trim(),conclusive=['Met','Missed'].includes(rating);
+ const issue=!q?'Enter a question or remove this check.':t==='Outside review window'?'The cited time falls outside this window.':rating==='Pending'?'':!why?'Add an observation or reason to support the finding.':conclusive&&!t?'Cite the time that supports this finding.':'';
+ return {q,rating,t,why,issue,done:!issue&&rating!=='Pending',conclusive}
+}
+function calculate(){
+ const w=bounds(),rows=records.map(r=>inspect(r,w)),done=rows.filter(r=>r.done),relevant=done.filter(r=>r.rating!=='N/A'),certain=relevant.filter(r=>r.conclusive);
+ const ratio=(x,y)=>y?x+' / '+y:'—';
+ const counts=[[ratio(done.length,rows.length),'reviewed'],[ratio(certain.length,relevant.length),'evidence coverage'],[ratio(certain.filter(r=>r.rating==='Met').length,certain.length),'met among conclusive'],[relevant.length-certain.length,'unclear']];
+ return {w,rows,counts,complete:w.valid&&done.length===rows.length}
+}
+function refresh(){
+ const {w,rows,counts,complete}=calculate();$('status').textContent='';$('window').textContent=w.summary;$('window').className=w.valid?'callout':'warn';
+ $('stats').replaceChildren();for(const [v,label] of counts){const part=el('span');part.append(el('strong',String(v)),label);$('stats').append(part)}
+ records.forEach((r,i)=>{r.title.textContent='Check '+pad(i+1);r.warning.hidden=!rows[i].issue;r.warning.textContent=rows[i].issue;r.remove.disabled=records.length===1;r.remove.setAttribute('aria-label','Remove check '+(i+1))});
+ $('add').disabled=records.length>=60;$('export').textContent=complete?'Export report ↓':'Export draft ↓';$('export').disabled=!w.valid;
+}
+function appendCheck(question){
+ const box=el('div'),bar=el('div'),title=el('span'),remove=el('button','Remove'),fields=el('div'),warning=el('div');box.className='item';bar.className='row';title.className='kicker';remove.className='plain';fields.className='grid params';warning.className='warn';bar.append(title,remove);box.append(bar,fields,warning);$('items').append(box);
+ function field(tag,label){const lab=el('label',label),input=el(tag);lab.append(input);fields.append(lab);return input}
+ const q=field('textarea','Review question'),rating=field('select','Finding'),time=field('input','Evidence time'),reason=field('textarea','Evidence or reason');
+ q.value=question;q.maxLength=480;q.rows=2;for(const text of labels)rating.add(new Option(text,text));rating.value='Pending';time.type='time';time.step='1';reason.rows=2;reason.maxLength=2400;reason.placeholder='Source view and observation';
+ const r={question:q,rating,time,reason,title,remove,warning};records.push(r);
+ remove.onclick=()=>{if(records.length<2||!confirm('Remove this check and its finding?'))return;records.splice(records.indexOf(r),1);box.remove();refresh()};
+ return r
+}
+function replaceChecks(list){records.length=0;$('items').replaceChildren();list.forEach(appendCheck);refresh()}
+function clearCase(){for(const id of ['code','note','next'])$(id).value='';for(const id of ['start','end'])$(id).value=$(id).defaultValue;for(const r of records){r.time.value='';r.reason.value='';r.rating.value='Pending'}refresh()}
+function download(name,text,type){const a=el('a'),url=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('status').textContent='Download requested for '+name}
+function saveTemplate(){
+ const questions=records.map(r=>r.question.value.trim()),lead=minutes('lead'),follow=minutes('follow');
+ if(questions.some(q=>!q)||![lead,follow].every(Number.isInteger)||lead+follow>=1440)return $('status').textContent='Complete the questions and check the time margins.';
+ download('OBS-Audit-template.json',JSON.stringify({format:'OBS-Audit-1',questions,lead,follow},null,2),'application/json')
+}
+function validTemplate(v){return !!v&&v.format==='OBS-Audit-1'&&[v.lead,v.follow].every(n=>Number.isInteger(n)&&n>=0&&n<1440)&&v.lead+v.follow<1440&&Array.isArray(v.questions)&&v.questions.length>=1&&v.questions.length<=60&&v.questions.every(q=>typeof q==='string'&&q.trim()&&q.length<=480)}
+function report(){
+ const {w,rows,counts,complete}=calculate();if(!w.valid)return '';
+ const block=s=>(s.trim()||'—').split(/\r\n|\r|\n/).map(t=>'    '+t).join('\n');
+ const out=['# OBS Audit · '+(complete?'Review':'Draft'),'','Case code','',block($('code').value),'','Event from '+clock(w.start)+' to '+clock(w.end),'',w.summary,'',...counts.map(([v,label])=>'- '+label+' — '+v),'','Only complete findings count. Coverage = conclusive / applicable. Performance = met / conclusive. Unclear counts as applicable. N/A is excluded.'];
+ rows.forEach((r,i)=>out.push('','## Check '+pad(i+1),'',block(r.q),'','Finding — '+r.rating+(r.issue?' (incomplete)':''),'','Evidence time — '+(r.t||'—'),'',block(r.why),'',r.issue));
+ out.push('','## Coaching note','',block($('note').value),'','## Next step','',block($('next').value),'','Prepared with OBS Audit by Vincent Li.','');return out.join('\n')
+}
+$('add').onclick=()=>{if(records.length>=60)return;const r=appendCheck('');refresh();r.question.focus()};
+$('clear').onclick=()=>{if(confirm('Clear all case entries and reset event times? Questions and margins stay in place.'))clearCase()};
+$('save').onclick=saveTemplate;$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{
+ if(f.size>250000)throw Error();const data=JSON.parse(await f.text());if(!validTemplate(data))throw Error();
+ if(!confirm('Load this set of checks? Current answers, notes and case times will be cleared.'))return;
+ $('lead').value=data.lead;$('follow').value=data.follow;replaceChecks(data.questions);clearCase();$('status').textContent='Template loaded.'
+ }catch{$('status').textContent='Choose a valid OBS Audit JSON template.'}finally{$('file').value=''}};
+$('export').onclick=()=>{const text=report();if(text)download('OBS-Audit-'+(calculate().complete?'report':'draft')+'.md',text,'text/markdown;charset=utf-8')};
+document.addEventListener('input',refresh);document.addEventListener('change',e=>{if(e.target.type!=='file')refresh()});replaceChecks(defaults);
+</script></body></html>

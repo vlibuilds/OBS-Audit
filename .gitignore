@@ -1,0 +1,8 @@
+# Publish only the practice kit. Keep notes, reports, templates and media private.
+*
+!/.gitignore
+!/README.md
+!/GUIDE.md
+!/index.html
+!/worksheet.html
+!/preview.png

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gate change · OBS Audit by Vincent Li</title>
+<style>
+:root{color-scheme:light;--ink:#132f42;--muted:#536b79;--edge:#d5dfdf;--teal:#006e66;--aqua:#d8f2ec;--amber:#8a4c04;--sun:#fff0d4;--page:#f3f6f5}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{padding:9px 14px;background:white;border:1px solid #bbcdce;border-radius:8px;font-weight:600}button:hover:not(:disabled){background:#eff8f6;border-color:var(--teal)}button:disabled{cursor:default;opacity:.5}button.primary{color:white;background:var(--teal);border-color:var(--teal)}button.primary:hover:not(:disabled){background:#00544e}
+:focus-visible{outline:3px solid #e99529;outline-offset:4px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,4.4vw,2.8rem);letter-spacing:-.045em;line-height:1.1;margin:8px 0 10px}h2{font-size:1.3rem;letter-spacing:-.035em;line-height:1.25}h3{font-size:1.08rem;line-height:1.3}
+.wrap{width:min(1140px,92%);margin:auto}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{background:var(--ink);color:#f8fdfc}.bar{min-height:62px;padding:11px 0}.brand,.right,.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.brand{font-size:1.13rem;font-weight:720;letter-spacing:-.03em}.by{font-size:13px;color:#bfdad9;font-weight:450;letter-spacing:0;border-left:1px solid #69848e;padding-left:12px}.tag,.kicker,.streamhead,.smallcaps{font-size:.72rem;font-weight:750;letter-spacing:.115em;text-transform:uppercase}
+.tag{color:#9be6d7}.kicker{color:var(--teal)}.smallcaps{color:var(--muted)}.muted,footer,summary,small{color:var(--muted)}.intro{padding:30px 0 23px}.intro p{max-width:780px}.card{background:white;border:1px solid var(--edge);border-radius:15px;box-shadow:0 3px 7px #16344904;padding:22px}.tabnum,time,.when{font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(336px,1fr);gap:18px;align-items:start}.stack{display:grid;gap:16px;min-width:0}
+.clock{font-size:1.55rem;letter-spacing:-.035em;font-weight:680;line-height:1.3}.phase{font-weight:700;font-size:.77rem;background:var(--aqua);color:var(--teal);padding:4px 9px;border-radius:5px}.phase.during{background:var(--sun);color:var(--amber)}
+.rail{margin:17px 8px 0}.periods{display:grid;grid-template-columns:3fr 5fr 7fr;gap:2px}.periods span{text-align:center;background:#deeceb;color:#2f5e61;padding:4px 0;font-size:.75rem;font-weight:650}.periods span:first-child{border-radius:5px 0 0 5px}.periods span:last-child{border-radius:0 5px 5px 0}.periods span:nth-child(2){background:var(--sun);color:var(--amber)}
+input[type=range]{accent-color:var(--teal);display:block;width:calc(100% + 16px);margin:0 -8px;height:28px;cursor:pointer}.ticks{height:21px;position:relative}.ticks span{position:absolute;transform:translateX(-50%);font-size:.74rem;color:var(--muted)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.toolbar{flex-wrap:nowrap;margin:14px 0 18px;gap:7px}.toolbar button{font-size:1.2rem;padding:4px 13px;min-height:40px}select,textarea{background:white;border:1px solid #b7cacc;border-radius:8px;padding:9px 10px;width:100%;min-width:0}select{font-size:.88rem;min-height:40px}
+.streams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stream{border-radius:10px;overflow:hidden;border:1px solid var(--edge);background:#fcfdfd;display:flex;flex-direction:column}.streamhead{background:var(--ink);color:white;padding:10px 13px;display:flex;align-items:center;gap:8px;font-size:.69rem;letter-spacing:.08em}.streamhead:before{content:"";border:1.5px solid currentColor;border-radius:2px;width:14px;height:9px}.control .streamhead{background:#195d60}.body{padding:15px;display:flex;flex-direction:column;flex:1;gap:12px}.body p{font-size:.91rem}.body .smallcaps{font-size:.69rem;letter-spacing:.07em}.sign{padding:11px 12px;border-radius:7px;background:#e6efef;line-height:1.3;font-size:1.02rem;font-weight:680}.sign.good{background:var(--aqua);color:#075c55}.sign.caution{background:var(--sun);color:#784504}.time{display:block;border-top:1px solid var(--edge);padding-top:9px;margin-top:auto;font-size:.78rem;color:var(--muted)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:14px}.checks{display:flex;gap:6px;margin:19px 0}.checks button{flex:1;border:1px solid var(--edge);background:#f4f7f6;position:relative;padding:9px 0;font-variant-numeric:tabular-nums}.checks button.done:after{content:"";position:absolute;bottom:3px;left:35%;right:35%;height:3px;border-radius:2px;background:var(--teal)}.checks button[aria-current=true]{background:var(--ink);color:white}.checks button[aria-current=true].done:after{background:#87e4d7}.count{font-size:.8rem;font-weight:640;color:var(--teal)}
+#question{margin:8px 0 12px;font-size:1.18rem;letter-spacing:-.02em}#rule{font-size:.91rem;color:var(--muted)}fieldset{padding:0;border:none;margin:17px 0 14px}legend,label{font-size:.83rem;font-weight:660;margin-bottom:7px;display:block;padding:0}.ratings{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ratings label{border:1px solid #c6d2d4;border-radius:8px;font-size:.88rem;padding:11px 9px;display:flex;align-items:center;gap:7px;cursor:pointer;margin:0}.ratings label:has(:checked){background:var(--aqua);border-color:var(--teal);color:#075c55}.ratings input{accent-color:var(--teal);margin:0;width:15px;height:15px}.actions{margin-top:18px}.actions button{width:100%}.explain{margin-top:15px;background:#eff6f5;padding:13px;border-radius:8px;font-size:.88rem}.explain b{display:block;margin-bottom:4px}.explain.diff{background:var(--sun)}.link{border:0;padding:4px 0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;background:transparent;font-size:.84rem}
+details{margin-top:14px;font-size:.86rem}summary{cursor:pointer;font-weight:600}details p{margin-top:8px}.report{margin-top:18px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}.metric{border-left:3px solid #86c7bc;padding-left:12px}.metric span{display:block;font-size:.8rem;color:var(--muted)}.metric strong{font-size:1.35rem;font-variant-numeric:tabular-nums}textarea{resize:vertical;min-height:86px;line-height:1.5}.note{margin-top:16px}.reset{border:0;color:var(--muted);background:transparent;font-size:.86rem}.foot{font-size:.82rem;padding:20px 0 34px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}.foot p{max-width:730px}#opinion{font-weight:600;color:var(--teal)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:.86rem}td,th{padding:9px 10px 9px 0;border-bottom:1px solid var(--edge);vertical-align:top}th{color:var(--muted)}.print{display:none}
+@media(max-width:940px){.layout{grid-template-columns:1fr}.wrap{max-width:760px}.stack{gap:12px}.bar{min-height:56px}.intro{padding-top:22px}.ratings{grid-template-columns:repeat(4,1fr)}.actions button{width:auto}}
+@media(max-width:570px){.card{padding:15px}.streams{grid-template-columns:1fr;gap:9px}.streamhead{padding:7px 12px}.body{padding:11px 12px;gap:7px}.sign{padding:7px 9px}.tag{display:none}.ratings{grid-template-columns:1fr 1fr}.clock{font-size:1.3rem}.metrics{grid-template-columns:1fr}.metric{display:flex;align-items:center;justify-content:space-between}.metric strong{font-size:1.13rem}.actions button{width:100%}.toolbar select{font-size:.8rem}.toolbar button{padding:3px 10px}.report .right{gap:3px}td,th{min-width:74px}.foot{padding-bottom:22px}.by{padding-left:9px}}
+@media print{body{background:white}.layout,.toolbar,.right,.reset,button,.tag,textarea,.note,details{display:none!important}.wrap{width:100%}.print{display:block;white-space:pre-wrap}.report{border:none;padding:0}.tablewrap{overflow:visible}nav,.by{background:white;color:var(--ink)}}
+</style>
+</head>
+<body>
+<nav aria-label="Project"><div class="wrap bar row"><div class="brand">
+<svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="#88dbcb" stroke-width="2"><rect x="1" y="3" width="12" height="16" rx="2"/><rect x="18" y="3" width="12" height="16" rx="2"/><path d="M5 23h21M7 19v4m17-4v4"/></svg>
+OBS Audit <span class="by">by Vincent Li</span></div><span class="tag">Multi-screen review practice</span></div></nav>
+<main class="wrap">
+<header class="intro"><div class="kicker">Shuttle 42 &nbsp; / &nbsp; 15-minute practice case</div>
+<h1>A last-minute gate change</h1>
+<p class="muted">The shuttle moved from Gate 4 to Gate 7. Did the right information reach everyone? Compare two synchronized views, cite the evidence for each decision and write a coaching note.</p></header>
+<div class="layout">
+<section class="card" aria-labelledby="evidence">
+<div class="row"><h2 id="evidence">Evidence timeline</h2><div class="right"><span id="phase" class="phase"></span><time id="clock" class="clock"></time></div></div>
+<div class="rail">
+<div class="periods"><span>Before</span><span>Call</span><span>After</span></div>
+<input aria-label="Review time" id="seek" type="range" min="0" max="900" step="1" value="180">
+<div class="ticks tabnum"><span style="left:0">09:00</span><span style="left:20%">09:03</span><span style="left:53.333%">09:08</span><span style="left:100%">09:15</span></div>
+</div>
+<div class="toolbar"><button id="prev" aria-label="Previous event" title="Previous event">←</button><select id="jump" aria-label="Jump to an event"></select><button id="next" aria-label="Next event" title="Next event">→</button></div>
+<div class="streams" aria-live="polite" aria-atomic="true">
+<article class="stream"><h3 class="streamhead">Operator view</h3><div class="body"><div class="smallcaps" id="aLabel"></div><div id="aSign" class="sign"></div><p id="aText"></p><time id="aTime" class="time"></time></div></article>
+<article class="stream control"><h3 class="streamhead">Control log</h3><div class="body"><div class="smallcaps" id="bLabel"></div><div id="bSign" class="sign"></div><p id="bText"></p><time id="bTime" class="time"></time></div></article>
+</div>
+<p class="hint">Each view holds its last event until a new one appears. Check the event times before drawing a conclusion.</p>
+<details><summary>How to review this case</summary><p>Use the arrows or the event list to step through a fictional shift. The slider lets you inspect any second. The five-minute call begins at 09:03. Keep following the record after the call ends.</p><p>Choose a finding and cite the event that supports it. Compare your reasoning with the reference, then move to the next check. You can revisit any decision.</p></details>
+</section>
+<section class="card" aria-labelledby="checkTitle">
+<div class="row"><h2 id="checkTitle">Review decisions</h2><span class="count" id="count"></span></div>
+<div class="checks" id="checks" role="group" aria-label="Select a check"></div>
+<div class="kicker" id="topic"></div>
+<h3 id="question" tabindex="-1"></h3><p id="rule"></p>
+<fieldset><legend>Your finding</legend><div id="ratings" class="ratings"></div></fieldset>
+<label for="cite">Supporting event</label><select id="cite"></select>
+<button id="use" class="link"></button>
+<div class="explain" id="feedback" aria-live="polite" hidden></div>
+<div class="actions"><button class="primary" id="compare">Check my decision</button></div>
+<details><summary>How findings work</summary><p><b>Met</b> means the action is supported. <b>Missed</b> requires positive evidence of an error. <b>Unclear</b> flags an applicable check the evidence cannot settle. <b>N/A</b> means its trigger never occurred.</p></details>
+</section></div>
+<section class="card report" aria-labelledby="report">
+<div class="row"><h2 id="report" tabindex="-1">Audit summary</h2><div class="right"><button class="reset" id="reset">Start over</button><button id="export">Export report ↓</button></div></div>
+<div class="metrics">
+<div class="metric"><span>Evidence coverage</span><strong id="coverage"></strong></div>
+<div class="metric"><span>Met among conclusive checks</span><strong id="performance"></strong></div>
+<div class="metric"><span>Findings matching reference</span><strong id="agreement"></strong></div>
+</div>
+<p class="hint" id="explanation"></p>
+<div class="tablewrap"><table id="table" hidden><thead><tr><th>Check</th><th>Event cited</th><th>Your finding</th><th>Reference</th></tr></thead><tbody id="rows"></tbody></table></div>
+<label class="note" for="coaching">Coaching note</label>
+<textarea id="coaching" rows="3" maxlength="1800" placeholder="What did you observe? What should the operator repeat or change next time? What still needs verification?"></textarea><p id="printNote" class="print"></p>
+<div class="row"><small>Fictional exercise. Keep notes anonymous. Only the downloaded Markdown report persists.</small><small role="status" id="opinion"></small></div>
+</section>
+</main>
+<footer class="wrap foot"><p>This simulation uses scripted events. In an authorized review, YANK can organize recordings and VLip can locate a moment for closer inspection. This exercise never connects to either tool or captures a screen.</p><span>OBS Audit &nbsp; / &nbsp; Vincent Li</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), stamp=s=>'09:'+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const events=[
+[0,'Original plan',['Service board','Shuttle 42 · Gate 4','The operator opens the current boarding plan.'],['Station status','Gate 4 open','The display and departure list agree.']],
+[120,'Closure posted',null,['Facilities update','Gate 4 closed','A temporary closure affects the boarding area. Gate 7 is available.','caution']],
+[180,'Coordinator calls',['Call connected','Confirming a move','The coordinator requests a move for Shuttle 42. The operator opens the service record.'],['Routing decision','Gate 7 approved','The destination stays the same. The coordinator approves the new boarding gate.','good']],
+[260,'Readback',['Call transcript','“Shuttle 42, Gate 7.”','The operator repeats the shuttle number and new gate. The coordinator confirms both.','good'],null],
+[370,'Board saved',['Service board','Shuttle 42 · Gate 7','The operator saves the new boarding gate. A separate message draft is still open.','good'],['Board history','Gate 4 → Gate 7','The update is recorded. The current board now shows Gate 7.','good']],
+[480,'Call ends',['Work queue','Two follow-ups','The call ends. Send the gate update and contact the accessibility desk.'],null],
+[570,'First alert sent',['Outgoing message','“Board at Gate 4.”','The operator sends the original draft without changing the gate number.','caution'],['Delivery receipt','Gate 4 delivered','The first public alert names Gate 4. The service board still shows Gate 7.','caution']],
+[645,'Driver responds',['Team channel','“We are at Gate 7.”','The driver confirms the new boarding location. The operator reopens the outgoing message.'],null],
+[715,'Correction sent',['Outgoing message','“Correction: Gate 7.”','The operator sends a correction for Shuttle 42.','good'],['Delivery receipt','Gate 7 delivered','The corrected message reaches the same list. The first alert remains in history.','good']],
+[820,'Follow-up window',['Desk contact','Audio unavailable','The operator opens the accessibility desk contact. The audio track drops out before a connection can be verified.','caution'],['Call history','Outcome unavailable','This feed has no connection record for the separate desk line. A separate log could settle the question.','caution']],
+[900,'Boarding starts',['Service board','Boarding · Gate 7','Shuttle 42 remains in service. The operator closes the board.','good'],['Service history','No cancellation','The shuttle starts boarding at Gate 7. The event log shows no cancellation.','good']]
+];
+const checks=[
+['Readback','Did the operator confirm the move before editing the board?','Look for a spoken confirmation of both the shuttle number and the new gate.','Met',260,'The operator repeats both details and receives confirmation before the edit.'],
+['Record update','Was the new gate saved to the board?','A draft alone cannot establish a saved change. Compare the edit with the board history.','Met',370,'Both views show the saved change to Gate 7.'],
+['First notification','Did the first alert name the correct gate?','Judge the first delivered message separately from any later correction.','Missed',570,'The first alert named Gate 4. A later correction at 09:11:55 limited the impact but did not change that first message.'],
+['Follow-up','Did the operator reach the accessibility desk?','A live connection is required for this check. Opening the contact is only a first step.','Unclear',820,'The available audio and call history cannot confirm a connection. Check the separate line log before judging the operator.'],
+['Cancellation','Was a cancellation notice issued when required?','A notice is required only if the service is cancelled. Check the final service outcome.','N/A',900,'The shuttle boarded at Gate 7. A location change does not trigger a cancellation notice.']
+];
+const labels=['Met','Missed','Unclear','N/A'], answers=checks.map(()=>({rating:'',cite:'',checked:false}));
+let current=0,time=180,position=2;
+const create=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+function eventText(i){return stamp(events[i][0])+' · '+events[i][1]}
+function drawTime(s){
+ time=Number(s);position=events.reduce((p,v,i)=>v[0]<=time?i:p,0);
+ $('clock').textContent=stamp(time);$('seek').value=time;$('seek').setAttribute('aria-valuetext',stamp(time));$('jump').value=position;
+ $('prev').disabled=time===0;$('next').disabled=position===events.length-1;
+ $('phase').textContent=time<180?'Before':time<480?'On call':'After';$('phase').className=time>=180&&time<480?'phase during':'phase';
+ $('use').textContent='Cite '+eventText(position);
+ ['a','b'].forEach((side,index)=>{
+ let i=position;while(!events[i][2+index])i--;
+ if($(side+'Time').textContent==='Event at '+stamp(events[i][0]))return;
+ const [name,sign,body,style]=events[i][2+index];
+ $(side+'Label').textContent=name;$(side+'Sign').textContent=sign;$(side+'Sign').className='sign '+(style||'');
+ $(side+'Text').textContent=body;$(side+'Time').textContent='Event at '+stamp(events[i][0]);
+ })
+}
+function showCheck(i,focus=false){
+ current=i;const [topic,q,rule]=checks[i],a=answers[i];$('topic').textContent=(i+1)+' / '+topic;$('question').textContent=q;$('rule').textContent=rule;
+ $('cite').value=a.cite;labels.forEach((l,k)=>$('rating'+k).checked=a.rating===l);
+ if(a.cite!=='')drawTime(events[+a.cite][0]);refresh();if(focus)$('question').focus();
+}
+function update(){const a=answers[current];a.rating=labels.find((l,k)=>$('rating'+k).checked)||'';a.cite=$('cite').value;a.checked=false;$('opinion').textContent='';refresh()}
+function score(){
+ const done=answers.filter(a=>a.checked),app=done.filter(a=>a.rating!=='N/A'),settled=app.filter(a=>a.rating!=='Unclear'),met=settled.filter(a=>a.rating==='Met');
+ const hits=answers.filter((a,i)=>a.checked&&a.rating===checks[i][3]).length;
+ const ratio=(x,y)=>y?x+' / '+y:'—';
+ return {n:done.length,coverage:ratio(settled.length,app.length),performance:ratio(met.length,settled.length),agreement:ratio(hits,done.length)}
+}
+function refresh(){
+ const a=answers[current],s=score(),q=checks[current];$('count').textContent=s.n+' of '+checks.length+' reviewed';
+ checks.forEach((c,i)=>{const b=$('check'+i);b.setAttribute('aria-current',i===current?'true':'false');b.className=answers[i].checked?'done':'';b.setAttribute('aria-label',c[0]+(answers[i].checked?', reviewed':''))});
+ $('feedback').hidden=!a.checked;
+ if(a.checked){
+ const match=a.rating===q[3],exact=events[+a.cite][0]===q[4],target=events.findIndex(e=>e[0]===q[4]);
+ $('feedback').className='explain'+(match&&exact?'':' diff');
+ const visit=create('button','Inspect '+eventText(target));visit.className='link';visit.onclick=()=>{drawTime(q[4]);$('jump').focus()};
+ $('feedback').replaceChildren(create('b',(match?'Finding matches':'Reference finding')+' · '+q[3]),create('p',q[5]+(exact?'':' Compare your citation with the event below.')),visit);
+ }
+ $('compare').disabled=!a.rating||a.cite==='';$('compare').textContent=a.checked?(s.n===checks.length?'Review summary ↓':'Next check →'):'Check my decision';
+ for(const k of ['coverage','performance','agreement'])$(k).textContent=s[k];
+ $('explanation').textContent=(s.n===checks.length?'All checks reviewed. ':'Partial review. Only checked decisions count. ')+'Coverage counts conclusive decisions among applicable checks. Unclear findings lower coverage without counting as errors. N/A is excluded from both operational measures. Agreement compares finding labels only.';
+ $('table').hidden=!s.n;$('rows').replaceChildren();
+ answers.forEach((ans,i)=>{if(!ans.checked)return;const row=document.createElement('tr');[checks[i][0],eventText(+ans.cite),ans.rating,checks[i][3]].forEach(t=>row.append(create('td',t)));$('rows').append(row)})
+}
+function reportText(){
+ const s=score(),lines=['# OBS Audit | Shuttle 42','Practice case by Vincent Li. Fictional evidence only.','', 'Review window 09:00:00–09:15:00 · Call 09:03:00–09:08:00','',s.n===checks.length?'Complete review':'Partial review','', '- Checks reviewed: '+s.n+' / '+checks.length,'- Evidence coverage: '+s.coverage,'- Met among conclusive checks: '+s.performance,'- Findings matching reference: '+s.agreement,'',$('explanation').textContent];
+ answers.forEach((a,i)=>{const [topic,q,rule,reference,t,why]=checks[i];lines.push('','## '+(i+1)+'. '+topic,'',q,'',rule,'');if(!a.checked){lines.push('Pending review.');return}const e=events[+a.cite];lines.push('- Finding: '+a.rating,'- Citation: '+eventText(+a.cite));for(const [j,k] of [[2,'Operator'],[3,'Control']])if(e[j])lines.push('- '+k+': '+e[j][1]+' — '+e[j][2]);lines.push('- Reference: '+reference+' at '+stamp(t)+'. '+why)});
+ lines.push('','## Coaching note','',...($('coaching').value.trim()||'No note entered.').split(/\r?\n/).map(l=>'    '+l),'');return lines.join('\n')
+}
+events.forEach((e,i)=>$('jump').add(new Option(eventText(i),String(i))));
+$('cite').add(new Option('Choose an event…',''));events.forEach((e,i)=>$('cite').add(new Option(eventText(i),String(i))));
+labels.forEach((l,i)=>{const input=document.createElement('input');input.name='rating';input.id='rating'+i;input.type='radio';input.value=l;input.onchange=update;const label=document.createElement('label');label.append(input,l);$('ratings').append(label)});
+checks.forEach((c,i)=>{const b=create('button','0'+(i+1));b.id='check'+i;b.onclick=()=>showCheck(i);$('checks').append(b)});
+$('seek').oninput=e=>drawTime(e.target.value);$('jump').onchange=e=>drawTime(events[e.target.value][0]);
+$('prev').onclick=()=>drawTime(events[time===events[position][0]?Math.max(0,position-1):position][0]);
+$('next').onclick=()=>drawTime(events[Math.min(events.length-1,position+1)][0]);
+$('cite').onchange=()=>{if($('cite').value!=='')drawTime(events[$('cite').value][0]);update()};
+$('use').onclick=()=>{if($('cite').value!==String(position)){$('cite').value=String(position);update()}};
+$('compare').onclick=()=>{const a=answers[current];if(!a.checked){a.checked=true;refresh();return}for(let n=1;n<=checks.length;n++){let i=(current+n)%checks.length;if(!answers[i].checked){showCheck(i,true);return}}$('report').focus();$('report').scrollIntoView({block:'start'})};
+$('coaching').oninput=()=>{$('opinion').textContent='';$('printNote').textContent=$('coaching').value};
+$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([reportText()],{type:'text/markdown;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='OBS-Audit-Shuttle-42.md';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('opinion').textContent='Markdown download requested.'};
+$('reset').onclick=()=>{if(!confirm('Clear your decisions and coaching note?'))return;answers.forEach(a=>Object.assign(a,{rating:'',cite:'',checked:false}));$('coaching').value='';$('printNote').textContent='';$('opinion').textContent='';drawTime(180);showCheck(0);$('evidence').scrollIntoView({block:'start'})};
+drawTime(time);showCheck(0);
+</script>
+</body></html>
