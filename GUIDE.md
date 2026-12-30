@@ -1,4 +1,4 @@
-# Reviewing a handoff with two views
+# Reviewing a handoff in one OBS recording
 
 A useful review starts with a question someone can answer from observable evidence. For the [Shuttle 42 exercise](https://vlibuilds.github.io/OBS-Audit/), the question is **did the first alert give passengers the gate the coordinator approved?**
 
@@ -18,9 +18,11 @@ Use the [worksheet](https://vlibuilds.github.io/OBS-Audit/worksheet.html) to tai
 
 ## 2. Choose the smallest useful window
 
-Use a mock OBS Studio scene with both desktops from a single workstation and only the intended audio. Verify that both sides are readable in the recorded video. A board on one side and a message receipt on the other let you compare the decision with the result. Use fictional material for practice.
+Use **one dispatcher workstation**. In OBS Studio, place both of its displays side by side in one scene. Record a short test with fictional content. Play it back and check that you can read both screens and hear the intended audio. In the exercise, screen 1 shows the dispatch board and screen 2 shows delivery receipts.
 
-1. **Locate the cue.** For ongoing streams, use [OBS YANK](https://github.com/vlibuilds/OBS-YANK) to browse one station by UTC time or search across ready transcripts. Play the recording to confirm the event. Note the station, segment start and offset. If you already have the full OBS recording, start there.
+Follow both screens on the same recording clock. If a receipt, reply or final status falls outside the recording, record the gap as **Unclear**.
+
+1. **Locate the cue.** Start with the call time or first alert in the original recording. For stations streaming to a host, use [OBS YANK](https://github.com/vlibuilds/OBS-YANK) to browse one station by UTC time or search across ready transcripts. Play the recording to confirm the event. Note the station, segment start and offset.
 2. **Keep enough context.** Include three minutes before the call, the full call and five to eight minutes after. Extend the window as needed to see the trigger and final action. With no call, use the first relevant alert or request. The example uses 09:03:00–09:08:00 with margins of 3 and 7 minutes, for a 09:00–09:15 review.
 3. **Clip only if useful.** Open one finished MP4 manually in [VLip](https://github.com/vlibuilds/VLip). Use the full OBS file for a continuous clip across several YANK segments. Otherwise, check adjacent files separately. Verify the actual screen or audio before citing a transcript match.
 4. **Use one clock.** In the worksheet enter a neutral source reference and the clock used. For a YANK segment that starts at 09:05:00 UTC, the first alert at file offset 04:30 is cited as 09:09:30 UTC. Check the time zone when using a local call log. A clip timer starts over, and a recording played back later can show a different date.

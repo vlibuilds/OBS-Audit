@@ -53,7 +53,7 @@ OBS Audit <span class="by">by Vincent Li</span></div><span class="tag">Multi-scr
 <main class="wrap">
 <header class="intro"><div class="kicker">Shuttle 42 &nbsp; / &nbsp; 15-minute practice case</div>
 <h1>A last-minute gate change</h1>
-<p class="muted">The operator saved Gate 7. Did the first passenger alert agree? Follow both screens of one workstation from the first warning through the follow-up.</p>
+<p class="muted">The operator saved Gate 7. Did the first passenger alert agree? Follow both monitors of one dispatcher workstation on a single OBS timeline.</p>
 <p class="practiceLinks">Reviewing your own incident? <a href="worksheet.html" target="_blank" rel="noopener noreferrer">Open the worksheet ↗</a></p></header>
 <div class="layout">
 <section class="card" aria-labelledby="evidence">
@@ -65,8 +65,8 @@ OBS Audit <span class="by">by Vincent Li</span></div><span class="tag">Multi-scr
 </div>
 <div class="toolbar"><button id="prev" aria-label="Previous event" title="Previous event">←</button><select id="jump" aria-label="Jump to an event"></select><button id="next" aria-label="Next event" title="Next event">→</button></div>
 <div class="streams" aria-live="polite" aria-atomic="true">
-<article class="stream"><h3 class="streamhead">Operator view</h3><div class="body"><div class="smallcaps" id="aLabel"></div><div id="aSign" class="sign"></div><p id="aText"></p><time id="aTime" class="time"></time></div></article>
-<article class="stream outcome"><h3 class="streamhead">Outcome log</h3><div class="body"><div class="smallcaps" id="bLabel"></div><div id="bSign" class="sign"></div><p id="bText"></p><time id="bTime" class="time"></time></div></article>
+<article class="stream"><h3 class="streamhead">Screen 1 · Operator view</h3><div class="body"><div class="smallcaps" id="aLabel"></div><div id="aSign" class="sign"></div><p id="aText"></p><time id="aTime" class="time"></time></div></article>
+<article class="stream outcome"><h3 class="streamhead">Screen 2 · Outcome log</h3><div class="body"><div class="smallcaps" id="bLabel"></div><div id="bSign" class="sign"></div><p id="bText"></p><time id="bTime" class="time"></time></div></article>
 </div>
 <p class="hint">Each view holds its last event until a new one appears. Check the event times before drawing a conclusion.</p>
 <details><summary>How to review this case</summary><p>Use the arrows or the event list to step through a fictional shift. The slider lets you inspect any second. Start with the closure at 09:02. Follow the full call from 09:03 to 09:08, then check the delivered alert and desk contact.</p><p>Choose a finding and cite the event that supports it. Compare your reasoning with the reference, then move to the next check. Select <b>Check my decision</b> for each answer before exporting. You can revisit any decision.</p></details>
@@ -168,8 +168,8 @@ function refresh(){
  answers.forEach((ans,i)=>{if(!ans.checked)return;const row=document.createElement('tr');[checks[i][0],eventText(+ans.cite),ans.rating,checks[i][3]].forEach(t=>row.append(create('td',t)));$('rows').append(row)})
 }
 function reportText(){
- const s=score(),lines=['# OBS Audit | Shuttle 42','Practice case by Vincent Li. Fictional evidence only.','', 'Review window 09:00:00–09:15:00 · Call 09:03:00–09:08:00','',s.n===checks.length?'Complete review':'Partial review','', '- Checks reviewed: '+s.n+' / '+checks.length,'- Evidence coverage: '+s.coverage,'- Met among conclusive checks: '+s.performance,'- Findings matching reference: '+s.agreement,'',$('explanation').textContent];
- answers.forEach((a,i)=>{const [topic,q,rule,reference,t,why]=checks[i];lines.push('','## '+(i+1)+'. '+topic,'',q,'',rule,'');if(!a.checked){lines.push('Pending review.');return}const e=events[+a.cite];lines.push('- Finding: '+a.rating,'- Citation: '+eventText(+a.cite));for(const [j,k] of [[2,'Operator'],[3,'Outcome log']])if(e[j])lines.push('- '+k+': '+e[j][1]+' — '+e[j][2]);lines.push('- Reference: '+reference+' at '+stamp(t)+'. '+why)});
+ const s=score(),lines=['# OBS Audit | Shuttle 42','Practice case by Vincent Li. Fictional evidence only.','Source: Both monitors of one dispatcher workstation on a single timeline.','', 'Review window 09:00:00–09:15:00 · Call 09:03:00–09:08:00','',s.n===checks.length?'Complete review':'Partial review','', '- Checks reviewed: '+s.n+' / '+checks.length,'- Evidence coverage: '+s.coverage,'- Met among conclusive checks: '+s.performance,'- Findings matching reference: '+s.agreement,'',$('explanation').textContent];
+ answers.forEach((a,i)=>{const [topic,q,rule,reference,t,why]=checks[i];lines.push('','## '+(i+1)+'. '+topic,'',q,'',rule,'');if(!a.checked){lines.push('Pending review.');return}const e=events[+a.cite];lines.push('- Finding: '+a.rating,'- Citation: '+eventText(+a.cite));for(const [j,k] of [[2,'Screen 1 · Operator'],[3,'Screen 2 · Outcome log']])if(e[j])lines.push('- '+k+': '+e[j][1]+' — '+e[j][2]);lines.push('- Reference: '+reference+' at '+stamp(t)+'. '+why)});
  lines.push('','## Coaching note','',...($('coaching').value.trim()||'No note entered.').split(/\r?\n/).map(l=>'    '+l),'');return lines.join('\n')
 }
 events.forEach((e,i)=>$('jump').add(new Option(eventText(i),String(i))));

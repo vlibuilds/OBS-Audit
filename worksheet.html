@@ -31,9 +31,9 @@ section{border:1px solid var(--line);background:white;border-radius:15px;padding
 <a href="https://github.com/vlibuilds/OBS-Audit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 </div></div>
 <main>
-<div class="intro"><h1>Review worksheet</h1><p>Set a review window, tailor the checks and document what the evidence supports. <a href="index.html" target="_blank" rel="noopener noreferrer">Practice with Shuttle 42 ↗</a></p>
+<div class="intro"><h1>Review worksheet</h1><p>Review one OBS recording of both monitors and audio from one dispatcher workstation. <a href="index.html" target="_blank" rel="noopener noreferrer">Practice with Shuttle 42 ↗</a></p>
 <details><summary>How to use this worksheet</summary>
-<p>In <a href="https://vlibuilds.github.io/OBS-YANK/" target="_blank" rel="noopener noreferrer">OBS YANK</a>, note the station, UTC start and match offset. If you make a clip in <a href="https://vlibuilds.github.io/VLip/" target="_blank" rel="noopener noreferrer">VLip</a>, keep its start time on the original timeline. Cite the source time for the event. Type observations here manually. This worksheet does not import recordings.</p>
+<p>Use the original OBS recording or a clip from it. If you use <a href="https://vlibuilds.github.io/OBS-YANK/" target="_blank" rel="noopener noreferrer">OBS YANK</a>, note the station, UTC start and match offset. If you make a clip in <a href="https://vlibuilds.github.io/VLip/" target="_blank" rel="noopener noreferrer">VLip</a>, keep its start time on the original timeline. Cite the source time for the event. Type observations here manually. This worksheet does not import recordings.</p>
 <p>Use a neutral case code. Enter both event times on the same clock, then choose how much context to include on either side. A finish earlier than the start means the next day. Keep the whole window under 24 hours.</p>
 <p>Edit the example questions or add your own. For each finding, identify the view and describe what was visible at the time cited. For a gap, note what is missing. For N/A, explain why the check does not apply.</p>
 <p>Save a template to reuse questions and time margins. It excludes the case code, source, clock, event times, ratings, evidence and notes. Open the downloaded JSON with Load template. Export a Markdown report before you leave. Closing or refreshing this page can clear your entries.</p>
@@ -119,7 +119,7 @@ function validTemplate(v){return !!v&&v.format==='OBS-Audit-1'&&[v.lead,v.follow
 function report(){
  const {w,rows,counts,complete}=calculate();if(!w.valid)return '';
  const block=s=>(s.trim()||'—').split(/\r\n|\r|\n/).map(t=>'    '+t).join('\n');
- const out=['# OBS Audit · '+(complete?'Review':'Draft'),'','Case code','',block($('code').value),'','Source reference','',block($('source').value),'','Clock used','',block($('basis').value),'','Event from '+clock(w.start)+' to '+clock(w.end),'',w.summary,'',...counts.map(([v,label])=>'- '+label+' — '+v),'','Only complete findings count. Coverage = conclusive / applicable. Performance = met / conclusive. Unclear counts as applicable. N/A is excluded.'];
+ const out=['# OBS Audit · '+(complete?'Review':'Draft'),'','Review scope: One dispatcher workstation, both monitors and selected audio on one timeline.','','Case code','',block($('code').value),'','Source reference','',block($('source').value),'','Clock used','',block($('basis').value),'','Event from '+clock(w.start)+' to '+clock(w.end),'',w.summary,'',...counts.map(([v,label])=>'- '+label+' — '+v),'','Only complete findings count. Coverage = conclusive / applicable. Performance = met / conclusive. Unclear counts as applicable. N/A is excluded.'];
  rows.forEach((r,i)=>out.push('','## Check '+pad(i+1),'',block(r.q),'','Finding — '+r.rating+(r.issue?' (incomplete)':''),'','Evidence time — '+(r.t||'—'),'',block(r.why),'',r.issue));
  out.push('','## Coaching note','',block($('note').value),'','## Next step','',block($('next').value),'','Prepared with OBS Audit by Vincent Li.','');return out.join('\n')
 }

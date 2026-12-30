@@ -14,9 +14,11 @@ A coordinator calls to move Shuttle 42 from Gate 4 to Gate 7. The operator repea
 
 ## From OBS recording to audit
 
+**One dispatcher workstation, two monitors, one recording.** OBS Studio captures both displays side by side with the selected audio. The reviewer follows the cue, the dispatcher’s response and the result on that single timeline. In the practice case, the dispatch board and the delivery receipt appear on different monitors at the same desk.
+
 | Stage | What a reviewer does |
 | --- | --- |
-| **1 · Find** | Capture both desktops and relevant audio from one station in OBS Studio. In [OBS YANK](https://github.com/vlibuilds/OBS-YANK), locate the incident by station, UTC time or a spoken phrase. Verify the original and note its start time. |
+| **1 · Find** | Use the call log or first alert to find the incident in the OBS recording. If the station streamed to [OBS YANK](https://github.com/vlibuilds/OBS-YANK), search by station, UTC time or a spoken phrase. Confirm the match in the recording. |
 | **2 · Clip if needed** | Open a full OBS MP4 or one downloaded YANK segment in [VLip](https://github.com/vlibuilds/VLip). Keep the first cue, call and follow-through in a continuous clip when available. If the source is already short, review it directly. |
 | **3 · Review** | Play the footage alongside the [worksheet](https://vlibuilds.github.io/OBS-Audit/worksheet.html). Cite the source and event time for each finding. Export the report with a strength, a coaching point and any follow-up owner. |
 
@@ -26,7 +28,7 @@ The practice case and worksheet run in your browser without a sign-in. The pract
 
 I redesigned a call-based quality audit after seeing how much of an operator’s work happened outside the call. One screen might show a warning before the phone rang. A second could show whether a change reached the next person.
 
-I piloted a dual-screen review with OBS Studio, developed a scorecard and training example, and worked with operations leadership, IT, quality assurance and training on the first rollout. Today’s review uses both desktops from **one workstation**. No separate control computer is required.
+I piloted a dual-screen review with OBS Studio, developed a scorecard and training example, and worked with operations leadership, IT, quality assurance and training on the first rollout.
 
 One decision mattered especially for coaching. **Insufficient evidence gets its own finding.** Missing audio cannot tell a reviewer whether someone completed a call.
 
