@@ -1,33 +1,41 @@
 # OBS Audit
 
-**[Launch the live demo →](https://vlibuilds.github.io/OBS-Audit/)** · No download or sign-in required.
+[1. OBS YANK · Find the recording](https://github.com/vlibuilds/OBS-YANK) → [2. VLip · Clip the incident](https://github.com/vlibuilds/VLip) → **3. OBS Audit · Review the evidence**
+
+**[Try the practice case](https://vlibuilds.github.io/OBS-Audit/)** · [Open the review worksheet](https://vlibuilds.github.io/OBS-Audit/worksheet.html) · [Read the review guide](GUIDE.md)
 
 **Designed and led by [Vincent Li](https://github.com/vlibuilds)** · Operations case study and quality review toolkit
 
-A coordinator calls to move Shuttle 42 from Gate 4 to Gate 7. The operator repeats the new gate, saves it and ends the call. Ninety seconds later, passengers receive an alert telling them to board at Gate 4.
+A coordinator calls to move Shuttle 42 from Gate 4 to Gate 7. The operator repeats the new gate, saves it and ends the call. Ninety seconds later, the first delivery receipt shows an alert directing passengers to Gate 4.
 
-**Where should the audit end?** Listening to the call confirms the readback. Following the case through delivery reveals the missed handoff.
+**Did the dispatcher understand the issue, choose an appropriate action and follow through?** In this case, the board was correct. The first alert was wrong. A second receipt shows the correction, while the separate desk call remains unverified.
 
 [![A 15-minute fictional case. Gate 4 closes at 09:02. The operator saves Gate 7 at 09:06:10, sends an alert naming Gate 4 at 09:09:30 and corrects it at 09:11:55.](preview.png)](https://vlibuilds.github.io/OBS-Audit/)
 
-[Try the practice case](https://vlibuilds.github.io/OBS-Audit/) · [Use the blank worksheet](https://vlibuilds.github.io/OBS-Audit/worksheet.html) · [Set up a review](GUIDE.md)
+## From OBS recording to audit
 
-The practice case and worksheet open directly in your browser. They use simulated screens and text, with no device recording or account required.
+| Stage | What a reviewer does |
+| --- | --- |
+| **1 · Find** | Capture both desktops and relevant audio from one station in OBS Studio. In [OBS YANK](https://github.com/vlibuilds/OBS-YANK), locate the incident by station, UTC time or a spoken phrase. Verify the original and note its start time. |
+| **2 · Clip if needed** | Open a full OBS MP4 or one downloaded YANK segment in [VLip](https://github.com/vlibuilds/VLip). Keep the first cue, call and follow-through in a continuous clip when available. If the source is already short, review it directly. |
+| **3 · Review** | Play the footage alongside the [worksheet](https://vlibuilds.github.io/OBS-Audit/worksheet.html). Cite the source and event time for each finding. Export the report with a strength, a coaching point and any follow-up owner. |
+
+The practice case and worksheet run in your browser without a sign-in. The practice case uses scripted events. The worksheet takes manual entries and never receives your footage, transcript or ratings from another project.
 
 ## What I led
 
 I redesigned a call-based quality audit after seeing how much of an operator’s work happened outside the call. One screen might show a warning before the phone rang. A second could show whether a change reached the next person.
 
-I piloted a dual-screen review using OBS Studio, pairing an operator’s view with a time-matched control view. I developed a scorecard, reviewer instructions and a training example, then worked with operations leadership, IT, quality assurance and training on the first rollout. We kept the familiar review form and added a way to follow a case from the first signal through the last handoff.
+I piloted a dual-screen review with OBS Studio, developed a scorecard and training example, and worked with operations leadership, IT, quality assurance and training on the first rollout. Today’s review uses both desktops from **one workstation**. No separate control computer is required.
 
 One decision mattered especially for coaching. **Insufficient evidence gets its own finding.** Missing audio cannot tell a reviewer whether someone completed a call.
 
 ## Try the method in five minutes
 
-1. Open the [practice case](https://vlibuilds.github.io/OBS-Audit/). Follow the call from **09:03 to 09:08**. Which details did the operator confirm?
-2. Move to **09:09:30**. Compare the saved board with the delivery receipt. Which view establishes what passengers received?
+1. Open the [practice case](https://vlibuilds.github.io/OBS-Audit/). Start at the **09:02** closure. Follow the full call from **09:03 to 09:08**. Which details did the operator confirm?
+2. Move to **09:09:30**. Compare the saved board with the delivery receipt. What was delivered to the passenger list? Check the correction at **09:11:55** separately.
 3. At **09:13:40**, decide whether you can tell if the accessibility desk answered.
-4. Rate each check, cite the event that supports your decision and compare it with the reference. Export your report before closing the page.
+4. Select a finding and a supporting event, then **Check my decision** for each of the five questions. Export your report before closing the page.
 5. Use the [worksheet](https://vlibuilds.github.io/OBS-Audit/worksheet.html) to write your own questions and save a reusable template.
 
 <details>
@@ -44,8 +52,8 @@ Of five checks, four applied and three had conclusive evidence. Evidence coverag
 
 </details>
 
-## Where the tools fit
+## Follow the same case in all three demos
 
-[OBS YANK](https://github.com/vlibuilds/OBS-YANK) locates a recording by station and time. [VLip](https://github.com/vlibuilds/VLip) finds a phrase or timestamp in a saved file and exports a clip. OBS Audit gives the reviewer a way to document what those moments establish. All three work independently.
+Search **gate** in the [YANK replay](https://vlibuilds.github.io/OBS-YANK/) to inspect the alert at 09:09:30 and the correction at 09:11:55. In the [VLip tutorial](https://vlibuilds.github.io/VLip/), select **Find incident** and search **alert**. It compresses the example into a 36-second selection, with matches at 04:00 and 04:15 elapsed. Use the 15-minute OBS Audit timeline for the exercise and cite the original recording clock for your own reviews.
 
 The shuttle story and public tools were created for this portfolio. The repository contains no workplace footage, internal forms or staff records. Vincent Li led the project and used ChatGPT and Codex to help implement, document and test the public examples. This independent project has no affiliation with OBS Studio.

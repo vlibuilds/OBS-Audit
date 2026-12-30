@@ -18,38 +18,58 @@ nav{background:var(--ink);color:#f8fdfc}.bar{min-height:62px;padding:11px 0}.bra
 .rail{margin:17px 8px 0}.periods{display:grid;grid-template-columns:3fr 5fr 7fr;gap:2px}.periods span{text-align:center;background:#deeceb;color:#2f5e61;padding:4px 0;font-size:.75rem;font-weight:650}.periods span:first-child{border-radius:5px 0 0 5px}.periods span:last-child{border-radius:0 5px 5px 0}.periods span:nth-child(2){background:var(--sun);color:var(--amber)}
 input[type=range]{accent-color:var(--teal);display:block;width:calc(100% + 16px);margin:0 -8px;height:28px;cursor:pointer}.ticks{height:21px;position:relative}.ticks span{position:absolute;transform:translateX(-50%);font-size:.74rem;color:var(--muted)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
 .toolbar{flex-wrap:nowrap;margin:14px 0 18px;gap:7px}.toolbar button{font-size:1.2rem;padding:4px 13px;min-height:40px}select,textarea{background:white;border:1px solid #b7cacc;border-radius:8px;padding:9px 10px;width:100%;min-width:0}select{font-size:.88rem;min-height:40px}
-.streams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stream{border-radius:10px;overflow:hidden;border:1px solid var(--edge);background:#fcfdfd;display:flex;flex-direction:column}.streamhead{background:var(--ink);color:white;padding:10px 13px;display:flex;align-items:center;gap:8px;font-size:.69rem;letter-spacing:.08em}.streamhead:before{content:"";border:1.5px solid currentColor;border-radius:2px;width:14px;height:9px}.control .streamhead{background:#195d60}.body{padding:15px;display:flex;flex-direction:column;flex:1;gap:12px}.body p{font-size:.91rem}.body .smallcaps{font-size:.69rem;letter-spacing:.07em}.sign{padding:11px 12px;border-radius:7px;background:#e6efef;line-height:1.3;font-size:1.02rem;font-weight:680}.sign.good{background:var(--aqua);color:#075c55}.sign.caution{background:var(--sun);color:#784504}.time{display:block;border-top:1px solid var(--edge);padding-top:9px;margin-top:auto;font-size:.78rem;color:var(--muted)}
+.streams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stream{border-radius:10px;overflow:hidden;border:1px solid var(--edge);background:#fcfdfd;display:flex;flex-direction:column}.streamhead{background:var(--ink);color:white;padding:10px 13px;display:flex;align-items:center;gap:8px;font-size:.69rem;letter-spacing:.08em}.streamhead:before{content:"";border:1.5px solid currentColor;border-radius:2px;width:14px;height:9px}.outcome .streamhead{background:#195d60}.body{padding:15px;display:flex;flex-direction:column;flex:1;gap:12px}.body p{font-size:.91rem}.body .smallcaps{font-size:.69rem;letter-spacing:.07em}.sign{padding:11px 12px;border-radius:7px;background:#e6efef;line-height:1.3;font-size:1.02rem;font-weight:680}.sign.good{background:var(--aqua);color:#075c55}.sign.caution{background:var(--sun);color:#784504}.time{display:block;border-top:1px solid var(--edge);padding-top:9px;margin-top:auto;font-size:.78rem;color:var(--muted)}
 .hint{font-size:.85rem;color:var(--muted);margin-top:14px}.checks{display:flex;gap:6px;margin:19px 0}.checks button{flex:1;border:1px solid var(--edge);background:#f4f7f6;position:relative;padding:9px 0;font-variant-numeric:tabular-nums}.checks button.done:after{content:"";position:absolute;bottom:3px;left:35%;right:35%;height:3px;border-radius:2px;background:var(--teal)}.checks button[aria-current=true]{background:var(--ink);color:white}.checks button[aria-current=true].done:after{background:#87e4d7}.count{font-size:.8rem;font-weight:640;color:var(--teal)}
 #question{margin:8px 0 12px;font-size:1.18rem;letter-spacing:-.02em}#rule{font-size:.91rem;color:var(--muted)}fieldset{padding:0;border:none;margin:17px 0 14px}legend,label{font-size:.83rem;font-weight:660;margin-bottom:7px;display:block;padding:0}.ratings{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ratings label{border:1px solid #c6d2d4;border-radius:8px;font-size:.88rem;padding:11px 9px;display:flex;align-items:center;gap:7px;cursor:pointer;margin:0}.ratings label:has(:checked){background:var(--aqua);border-color:var(--teal);color:#075c55}.ratings input{accent-color:var(--teal);margin:0;width:15px;height:15px}.actions{margin-top:18px}.actions button{width:100%}.explain{margin-top:15px;background:#eff6f5;padding:13px;border-radius:8px;font-size:.88rem}.explain b{display:block;margin-bottom:4px}.explain.diff{background:var(--sun)}.link{border:0;padding:4px 0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;background:transparent;font-size:.84rem}
 details{margin-top:14px;font-size:.86rem}summary{cursor:pointer;font-weight:600}details p{margin-top:8px}.report{margin-top:18px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}.metric{border-left:3px solid #86c7bc;padding-left:12px}.metric span{display:block;font-size:.8rem;color:var(--muted)}.metric strong{font-size:1.35rem;font-variant-numeric:tabular-nums}textarea{resize:vertical;min-height:86px;line-height:1.5}.note{margin-top:16px}.reset{border:0;color:var(--muted);background:transparent;font-size:.86rem}.foot{font-size:.82rem;padding:20px 0 34px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}.foot p{max-width:730px}#opinion{font-weight:600;color:var(--teal)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:.86rem}td,th{padding:9px 10px 9px 0;border-bottom:1px solid var(--edge);vertical-align:top}th{color:var(--muted)}.print{display:none}
 @media(max-width:940px){.layout{grid-template-columns:1fr}.wrap{max-width:760px}.stack{gap:12px}.bar{min-height:56px}.intro{padding-top:22px}.ratings{grid-template-columns:repeat(4,1fr)}.actions button{width:auto}}
 @media(max-width:570px){.card{padding:15px}.streams{grid-template-columns:1fr;gap:9px}.streamhead{padding:7px 12px}.body{padding:11px 12px;gap:7px}.sign{padding:7px 9px}.tag{display:none}.ratings{grid-template-columns:1fr 1fr}.clock{font-size:1.3rem}.metrics{grid-template-columns:1fr}.metric{display:flex;align-items:center;justify-content:space-between}.metric strong{font-size:1.13rem}.actions button{width:100%}.toolbar select{font-size:.8rem}.toolbar button{padding:3px 10px}.report .right{gap:3px}td,th{min-width:74px}.foot{padding-bottom:22px}.by{padding-left:9px}}
 @media print{body{background:white}.layout,.toolbar,.right,.reset,button,.tag,textarea,.note,details{display:none!important}.wrap{width:100%}.print{display:block;white-space:pre-wrap}.report{border:none;padding:0}.tablewrap{overflow:visible}nav,.by{background:white;color:var(--ink)}}
+
+.auditFlow{background:white;border-bottom:1px solid #d8e1e9;--current:#006e66}
+.auditFlow>div{width:min(1140px,92%);margin:auto;display:flex;align-items:stretch;gap:clamp(16px,3.2vw,54px)}
+.auditFlow a,.auditFlow b{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font:650 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#334d64;text-decoration:none;padding:10px 0}
+.auditFlow i{font:650 11px/20px system-ui;text-align:center;width:20px;border-radius:50%;background:#edf2f6;color:#36536d}
+.auditFlow b,.auditFlow a:hover{color:var(--current);box-shadow:inset 0 -3px var(--current)}
+.auditFlow b i{background:var(--current);color:white}.auditFlow a:focus-visible{outline:3px solid #ed9927;outline-offset:2px}
+.auditFlow span{font-weight:420;color:#506377}.auditFlow a:last-child{margin-left:auto;font-size:12px}
+@media(max-width:910px){.auditFlow span{display:none}}
+@media(max-width:560px){.auditFlow>div{gap:5px;justify-content:space-between}.auditFlow a,.auditFlow b{font-size:12px;gap:4px}.auditFlow a:last-child{margin-left:0}.auditFlow i{width:17px;font-size:10px;line-height:17px}}
+@media(max-width:395px){.auditFlow i{display:none}.auditFlow a,.auditFlow b,.auditFlow a:last-child{font-size:11px}}
+@media print{.auditFlow{display:none}}
+.helper{font-size:14px;color:var(--muted);margin:0 0 8px}.practiceLinks{margin-top:9px;font-size:14px}.practiceLinks a,.foot a,.hint a,details a{font-weight:600;color:var(--teal);text-underline-offset:3px}
 </style>
 </head>
 <body>
 <nav aria-label="Project"><div class="wrap bar row"><div class="brand">
 <svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="#88dbcb" stroke-width="2"><rect x="1" y="3" width="12" height="16" rx="2"/><rect x="18" y="3" width="12" height="16" rx="2"/><path d="M5 23h21M7 19v4m17-4v4"/></svg>
 OBS Audit <span class="by">by Vincent Li</span></div><span class="tag">Multi-screen review practice</span></div></nav>
+<div class="auditFlow" role="navigation" aria-label="Audit workflow"><div>
+<a href="https://vlibuilds.github.io/OBS-YANK/" target="_blank" rel="noopener noreferrer"><i>1</i>OBS YANK <span>Find a recording</span></a>
+<a href="https://vlibuilds.github.io/VLip/" target="_blank" rel="noopener noreferrer"><i>2</i>VLip <span>Clip the incident</span></a>
+<b aria-current="step"><i>3</i>OBS Audit <span>Review the evidence</span></b>
+<a href="https://github.com/vlibuilds/OBS-Audit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div></div>
 <main class="wrap">
 <header class="intro"><div class="kicker">Shuttle 42 &nbsp; / &nbsp; 15-minute practice case</div>
 <h1>A last-minute gate change</h1>
-<p class="muted">The shuttle moved from Gate 4 to Gate 7. Did the right information reach everyone? Compare two synchronized views, cite the evidence for each decision and write a coaching note.</p></header>
+<p class="muted">The operator saved Gate 7. Did the first passenger alert agree? Follow both screens of one workstation from the first warning through the follow-up.</p>
+<p class="practiceLinks">Reviewing your own incident? <a href="worksheet.html" target="_blank" rel="noopener noreferrer">Open the worksheet ↗</a></p></header>
 <div class="layout">
 <section class="card" aria-labelledby="evidence">
 <div class="row"><h2 id="evidence">Evidence timeline</h2><div class="right"><span id="phase" class="phase"></span><time id="clock" class="clock"></time></div></div>
 <div class="rail">
 <div class="periods"><span>Before</span><span>Call</span><span>After</span></div>
-<input aria-label="Review time" id="seek" type="range" min="0" max="900" step="1" value="180">
+<input aria-label="Review time" id="seek" type="range" min="0" max="900" step="1" value="120">
 <div class="ticks tabnum"><span style="left:0">09:00</span><span style="left:20%">09:03</span><span style="left:53.333%">09:08</span><span style="left:100%">09:15</span></div>
 </div>
 <div class="toolbar"><button id="prev" aria-label="Previous event" title="Previous event">←</button><select id="jump" aria-label="Jump to an event"></select><button id="next" aria-label="Next event" title="Next event">→</button></div>
 <div class="streams" aria-live="polite" aria-atomic="true">
 <article class="stream"><h3 class="streamhead">Operator view</h3><div class="body"><div class="smallcaps" id="aLabel"></div><div id="aSign" class="sign"></div><p id="aText"></p><time id="aTime" class="time"></time></div></article>
-<article class="stream control"><h3 class="streamhead">Control log</h3><div class="body"><div class="smallcaps" id="bLabel"></div><div id="bSign" class="sign"></div><p id="bText"></p><time id="bTime" class="time"></time></div></article>
+<article class="stream outcome"><h3 class="streamhead">Outcome log</h3><div class="body"><div class="smallcaps" id="bLabel"></div><div id="bSign" class="sign"></div><p id="bText"></p><time id="bTime" class="time"></time></div></article>
 </div>
 <p class="hint">Each view holds its last event until a new one appears. Check the event times before drawing a conclusion.</p>
-<details><summary>How to review this case</summary><p>Use the arrows or the event list to step through a fictional shift. The slider lets you inspect any second. The five-minute call begins at 09:03. Keep following the record after the call ends.</p><p>Choose a finding and cite the event that supports it. Compare your reasoning with the reference, then move to the next check. You can revisit any decision.</p></details>
+<details><summary>How to review this case</summary><p>Use the arrows or the event list to step through a fictional shift. The slider lets you inspect any second. Start with the closure at 09:02. Follow the full call from 09:03 to 09:08, then check the delivered alert and desk contact.</p><p>Choose a finding and cite the event that supports it. Compare your reasoning with the reference, then move to the next check. Select <b>Check my decision</b> for each answer before exporting. You can revisit any decision.</p></details>
 </section>
 <section class="card" aria-labelledby="checkTitle">
 <div class="row"><h2 id="checkTitle">Review decisions</h2><span class="count" id="count"></span></div>
@@ -72,12 +92,12 @@ OBS Audit <span class="by">by Vincent Li</span></div><span class="tag">Multi-scr
 </div>
 <p class="hint" id="explanation"></p>
 <div class="tablewrap"><table id="table" hidden><thead><tr><th>Check</th><th>Event cited</th><th>Your finding</th><th>Reference</th></tr></thead><tbody id="rows"></tbody></table></div>
-<label class="note" for="coaching">Coaching note</label>
+<label class="note" for="coaching">Coaching note</label><p class="helper">Did the dispatcher understand the issue, choose an appropriate action and follow through? Cite a strength, a coaching point and any unresolved handoff.</p>
 <textarea id="coaching" rows="3" maxlength="1800" placeholder="What did you observe? What should the operator repeat or change next time? What still needs verification?"></textarea><p id="printNote" class="print"></p>
 <div class="row"><small>Fictional exercise. Keep notes anonymous. Only the downloaded Markdown report persists.</small><small role="status" id="opinion"></small></div>
 </section>
 </main>
-<footer class="wrap foot"><p>This simulation uses scripted events. In an authorized review, YANK can organize recordings and VLip can locate a moment for closer inspection. This exercise never connects to either tool or captures a screen.</p><span>OBS Audit &nbsp; / &nbsp; Vincent Li</span></footer>
+<footer class="wrap foot"><p>Use <a href="https://vlibuilds.github.io/OBS-YANK/" target="_blank" rel="noopener noreferrer">OBS YANK</a> to find the incident across recordings. Use <a href="https://vlibuilds.github.io/VLip/" target="_blank" rel="noopener noreferrer">VLip</a> to practice clipping a shorter version. Its 04:00 and 04:15 alerts match the events at 09:09:30 and 09:11:55 here. The demos share a story. They exchange no files or ratings.</p><span>OBS Audit &nbsp; / &nbsp; Vincent Li</span></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), stamp=s=>'09:'+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
@@ -97,12 +117,12 @@ const events=[
 const checks=[
 ['Readback','Did the operator confirm the move before editing the board?','Look for a spoken confirmation of both the shuttle number and the new gate.','Met',260,'The operator repeats both details and receives confirmation before the edit.'],
 ['Record update','Was the new gate saved to the board?','A draft alone cannot establish a saved change. Compare the edit with the board history.','Met',370,'Both views show the saved change to Gate 7.'],
-['First notification','Did the first alert name the correct gate?','Judge the first delivered message separately from any later correction.','Missed',570,'The first alert named Gate 4. A later correction at 09:11:55 limited the impact but did not change that first message.'],
+['First notification','Did the first alert name the correct gate?','Judge the first delivered message separately from any later correction.','Missed',570,'The first alert named Gate 4. The 09:11:55 receipt confirms delivery of the correction. It cannot tell us who read either message.'],
 ['Follow-up','Did the operator reach the accessibility desk?','A live connection is required for this check. Opening the contact is only a first step.','Unclear',820,'The available audio and call history cannot confirm a connection. Check the separate line log before judging the operator.'],
 ['Cancellation','Was a cancellation notice issued when required?','A notice is required only if the service is cancelled. Check the final service outcome.','N/A',900,'The shuttle boarded at Gate 7. A location change does not trigger a cancellation notice.']
 ];
 const labels=['Met','Missed','Unclear','N/A'], answers=checks.map(()=>({rating:'',cite:'',checked:false}));
-let current=0,time=180,position=2;
+let current=0,time=120,position=1;
 const create=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
 function eventText(i){return stamp(events[i][0])+' · '+events[i][1]}
 function drawTime(s){
@@ -149,7 +169,7 @@ function refresh(){
 }
 function reportText(){
  const s=score(),lines=['# OBS Audit | Shuttle 42','Practice case by Vincent Li. Fictional evidence only.','', 'Review window 09:00:00–09:15:00 · Call 09:03:00–09:08:00','',s.n===checks.length?'Complete review':'Partial review','', '- Checks reviewed: '+s.n+' / '+checks.length,'- Evidence coverage: '+s.coverage,'- Met among conclusive checks: '+s.performance,'- Findings matching reference: '+s.agreement,'',$('explanation').textContent];
- answers.forEach((a,i)=>{const [topic,q,rule,reference,t,why]=checks[i];lines.push('','## '+(i+1)+'. '+topic,'',q,'',rule,'');if(!a.checked){lines.push('Pending review.');return}const e=events[+a.cite];lines.push('- Finding: '+a.rating,'- Citation: '+eventText(+a.cite));for(const [j,k] of [[2,'Operator'],[3,'Control']])if(e[j])lines.push('- '+k+': '+e[j][1]+' — '+e[j][2]);lines.push('- Reference: '+reference+' at '+stamp(t)+'. '+why)});
+ answers.forEach((a,i)=>{const [topic,q,rule,reference,t,why]=checks[i];lines.push('','## '+(i+1)+'. '+topic,'',q,'',rule,'');if(!a.checked){lines.push('Pending review.');return}const e=events[+a.cite];lines.push('- Finding: '+a.rating,'- Citation: '+eventText(+a.cite));for(const [j,k] of [[2,'Operator'],[3,'Outcome log']])if(e[j])lines.push('- '+k+': '+e[j][1]+' — '+e[j][2]);lines.push('- Reference: '+reference+' at '+stamp(t)+'. '+why)});
  lines.push('','## Coaching note','',...($('coaching').value.trim()||'No note entered.').split(/\r?\n/).map(l=>'    '+l),'');return lines.join('\n')
 }
 events.forEach((e,i)=>$('jump').add(new Option(eventText(i),String(i))));
@@ -164,7 +184,7 @@ $('use').onclick=()=>{if($('cite').value!==String(position)){$('cite').value=Str
 $('compare').onclick=()=>{const a=answers[current];if(!a.checked){a.checked=true;refresh();return}for(let n=1;n<=checks.length;n++){let i=(current+n)%checks.length;if(!answers[i].checked){showCheck(i,true);return}}$('report').focus();$('report').scrollIntoView({block:'start'})};
 $('coaching').oninput=()=>{$('opinion').textContent='';$('printNote').textContent=$('coaching').value};
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([reportText()],{type:'text/markdown;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='OBS-Audit-Shuttle-42.md';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('opinion').textContent='Markdown download requested.'};
-$('reset').onclick=()=>{if(!confirm('Clear your decisions and coaching note?'))return;answers.forEach(a=>Object.assign(a,{rating:'',cite:'',checked:false}));$('coaching').value='';$('printNote').textContent='';$('opinion').textContent='';drawTime(180);showCheck(0);$('evidence').scrollIntoView({block:'start'})};
+$('reset').onclick=()=>{if(!confirm('Clear your decisions and coaching note?'))return;answers.forEach(a=>Object.assign(a,{rating:'',cite:'',checked:false}));$('coaching').value='';$('printNote').textContent='';$('opinion').textContent='';drawTime(120);showCheck(0);$('evidence').scrollIntoView({block:'start'})};
 drawTime(time);showCheck(0);
 </script>
 </body></html>
